@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Object from Form</title>
+</head>
+<body>
+    
+    <form id="studentdata">
+
+      <label>ID:</label>
+      <input id="sid" type="text"><br><br>
+      <label>Name:</label>
+       <input id="sname" type="text"><br><br>
+      <label>Dept:</label>
+       <input id="sdept" type="text"><br><br>
+       <button type="button" onclick="createStudent()">Submit</button>
+    </form>
+
+
+
+    <form >
+
+<br><br>
+<label>Cgpa:</label>
+<input id="scgpa" type="text">
+<button type="button" onclick="createStudent()">Submit</button>
+
+    </form>
+
+<p id="output"></p>
+
+
+
+
+<script>
+
+function createStudent() {
+
+let stu_id=document.getElementById("sid").value;
+let  stu_name=document.getElementById("sname").value;
+let  stu_dept=document.getElementById("sdept").value;
+let stu_cgpa=document.getElementById("scgpa").value;
+
+let student={
+    
+    id: stu_id,
+    name: stu_name,
+    dept: stu_dept,
+    cgpa: stu_cgpa
+};
+// display on the web page
+ document.getElementById("output").innerHTML="ID:"+student.id+"<br>"+
+ "NAME:"+student.name+"<br>"+
+ "DEPARTMENT:"+student.dept+"<br>"+"Cgpa:"+student.cgpa+"<br>";
+
+}
+
+</script>
+
+</body>
+</html>

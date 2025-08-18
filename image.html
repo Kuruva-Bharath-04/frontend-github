@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="file" id="File">                     <br><br>
+
+    <button onclick="showimg()">Show Image</button>   <br><br>
+
+<img id="imagetag" width="300">
+
+
+
+<script>
+
+ function showimg(){
+
+const filein=document.getElementById("File");
+const img=document.getElementById("imagetag");
+
+
+if(filein.files[0]){
+    imagetag.src=URL.createObjectURL(filein.files[0]);
+
+}
+else{
+    alert("pls select a img");
+}
+
+ }
+</script>
+</body>
+</html>

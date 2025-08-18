@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simple Validation</title>
+</head>
+<body>
+
+<h2>Enter Your Details</h2>
+
+<form onsubmit="return validateForm()">
+  Name: <input type="text" id="name"><br><br>
+  Age: <input type="text" id="age"><br><br>
+  <input type="submit" value="Submit">
+</form>
+
+<p id="error" style="color:red;"></p>
+
+<script>
+  function validateForm() {
+    var name = document.getElementById("name").value.trim();
+    var age = document.getElementById("age").value.trim();
+    var error = "";
+
+    if (name === "") {
+      error = "Name should not be empty.";
+    } else if (isNaN(age)) {
+      error = "Age should be a number.";
+    } else if (age < 1 || age > 120) {
+      error = "Age should be between 1 and 120.";
+    }
+
+    if (error !== "") {
+      document.getElementById("error").innerText = error;
+      return false;
+    }
+
+    return true;
+  }
+</script>
+
+</body>
+</html>

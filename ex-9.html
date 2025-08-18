@@ -1,1 +1,46 @@
-<p>hello</p>
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simple Form Validation</title>
+</head>
+<body>
+
+<h2>Enter Your Details</h2>
+
+<form onsubmit="return validateForm()">
+  Name: <input type="text" id="name"><br><br>
+  PIN: <input type="text" id="pin"><br><br>
+  <input type="submit" value="Submit">
+</form>
+
+<p id="error" style="color: red;"></p>
+
+<script>
+  function validateForm() {
+    var name = document.getElementById("name").value.trim();
+    var pin = document.getElementById("pin").value.trim();
+    var error = "";
+
+    // Check if name is empty
+    if (name === "") {
+      error = "Name should not be empty.";
+    }
+    // Check if PIN is 4 digits using normal logic
+    else if (isNaN(pin: 6)) {
+      error = "PIN should contain only digits.";
+    }
+    else if (pin.length !== 4) {
+      error = "PIN should be exactly 4 digits.";
+    }
+
+    if (error !== "") {
+      document.getElementById("error").innerText = error;
+      return false; // Stop form submission
+    }
+
+    return true; // Allow form submission
+  }
+</script>
+
+</body>
+</html>
